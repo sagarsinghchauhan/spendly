@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">Legal</div>
+        <h1 class="hero-title">
+            Privacy<br>
+            <em>Policy</em>
+        </h1>
+        <p class="hero-subtitle">
+            Last updated: May 24, 2026. Your financial data is personal —
+            here's exactly how Spendly handles it.
+        </p>
+    </div>
+</section>
+
+<section class="features">
+    <div class="features-inner" style="flex-direction: column; gap: 2rem;">
+
+        <div class="feature-card">
+            <h3 class="feature-title">1. Data We Collect</h3>
+            <p class="feature-body">
+                When you use Spendly, we collect the information you provide
+                directly: your name, email address, and account password (stored
+                securely as a hash). We also store the expense data you log —
+                amounts, categories, dates, and descriptions. We do not collect
+                bank account numbers, card details, or any information from
+                third-party financial institutions.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3 class="feature-title">2. How We Use Your Data</h3>
+            <p class="feature-body">
+                Your data is used solely to operate Spendly: to authenticate
+                your account, display your expenses, generate category breakdowns
+                and summaries, and let you filter by date range. We do not sell,
+                rent, or share your personal or financial data with advertisers,
+                marketers, or other third parties for commercial purposes.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3 class="feature-title">3. Data Storage</h3>
+            <p class="feature-body">
+                Your data is stored in our database with industry-standard
+                encryption in transit and at rest. Passwords are hashed and never
+                stored in plain text. You can export or permanently delete your
+                account and all associated data at any time from your profile
+                settings — deletions are processed immediately and are
+                irreversible.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3 class="feature-title">4. Third Party Services</h3>
+            <p class="feature-body">
+                Spendly uses a small number of third-party services to operate
+                reliably — for example, hosting providers and email delivery for
+                account notifications. These providers only process the minimum
+                data required to perform their function and are contractually
+                bound to keep it confidential. We do not use third-party
+                analytics or advertising trackers.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3 class="feature-title">5. Contact Us</h3>
+            <p class="feature-body">
+                If you have questions about this Privacy Policy, want to request
+                a copy of your data, or wish to delete your account, please
+                reach out to us at <strong>privacy@spendly.app</strong>. We aim
+                to respond to all privacy-related inquiries within 7 business
+                days.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
