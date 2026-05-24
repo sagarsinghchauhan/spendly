@@ -24,7 +24,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-dark">Create free account</a>
-            <a href="#features" class="btn-dark">See how it works</a>
+            <button type="button" class="btn-dark" id="open-video-modal">See how it works</button>
         </div>
     </div>
 
@@ -98,6 +98,22 @@
     </div>
 </section>
 
+<div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="See how Spendly works">
+    <div class="video-modal-backdrop" data-close-modal></div>
+    <div class="video-modal-content">
+        <button type="button" class="video-modal-close" id="close-video-modal" aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <iframe
+                id="video-modal-iframe"
+                src=""
+                title="See how Spendly works"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
 <section class="cta-section">
     <div class="cta-inner">
         <h2 class="cta-title">Ready to take control?</h2>
@@ -106,4 +122,48 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var VIDEO_URL = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0";
+
+    var openBtn  = document.getElementById("open-video-modal");
+    var closeBtn = document.getElementById("close-video-modal");
+    var modal    = document.getElementById("video-modal");
+    var iframe   = document.getElementById("video-modal-iframe");
+
+    if (!openBtn || !modal || !iframe) return;
+
+    function openModal() {
+        iframe.src = VIDEO_URL;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        iframe.src = "";
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (e) {
+        if (e.target.hasAttribute("data-close-modal")) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
+})();
+</script>
 {% endblock %}
